@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import { readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { ProjectsView } from '@/views/PageViews';
@@ -43,8 +44,11 @@ async function getProjectImageFiles() {
   return Object.fromEntries(projectImages);
 }
 
-export default async function Page({ searchParams }) {
+export default async function Page() {
   const imageFiles = await getProjectImageFiles();
-  const { category } = await searchParams;
-  return <ProjectsView imageFiles={imageFiles} initialCategory={category} />;
+  return (
+    <Suspense fallback={null}>
+      <ProjectsView imageFiles={imageFiles} />
+    </Suspense>
+  );
 }

@@ -32,12 +32,13 @@ export function ProductsView() {
   );
 }
 
-export function ProjectsView({ imageFiles, initialCategory }) {
+export function ProjectsView({ imageFiles }) {
   const { navigateTo, openQuote } = useSite();
+  const params = useSearchParams();
   return (
     <ProjectsPage
       imageFiles={imageFiles}
-      initialCategory={initialCategory}
+      initialCategory={params.get('category') || undefined}
       onNavigate={navigateTo}
       onOpenQuote={openQuote}
     />
