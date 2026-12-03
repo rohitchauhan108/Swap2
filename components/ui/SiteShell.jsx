@@ -61,7 +61,6 @@ export default function SiteShell({ children }) {
         <Header
           currentRoute={currentRoute}
           onNavigate={navigateTo}
-          onOpenQuote={() => openQuote()}
         />
 
         <main className="flex-1">{children}</main>

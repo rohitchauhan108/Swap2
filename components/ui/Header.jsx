@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { Menu, X, ArrowUpRight, Phone, Mail } from 'lucide-react';
 import { COMPANY_INFO } from '@/data/companyData';
-export default function Header({ currentRoute, onNavigate, onOpenQuote }) {
+export default function Header({ currentRoute, onNavigate }) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -19,6 +19,8 @@ export default function Header({ currentRoute, onNavigate, onOpenQuote }) {
     { id: 'home', label: 'Home' },
     { id: 'about', label: 'Swap Partnership' },
     { id: 'projects', label: 'Projects' },
+    { id: 'swap-supply', label: 'Swap Supply' },
+    { id: 'swap-services', label: 'Swap Services' },
     { id: 'contact', label: 'Contact' },
   ];
 
@@ -54,9 +56,9 @@ export default function Header({ currentRoute, onNavigate, onOpenQuote }) {
             : 'bg-white border-b border-slate-100 py-5'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 grid grid-cols-[1fr_auto] items-center gap-4 lg:grid-cols-[1fr_auto_1fr] lg:gap-8">
+        <div className="mx-auto grid max-w-7xl grid-cols-[1fr_auto] items-center gap-4 px-3 sm:px-5 xl:max-w-6xl xl:grid-cols-[1fr_auto_1fr] xl:gap-6 xl:px-0">
           {/* Brand Logo */}
-          <div className="flex items-center shrink-0 lg:col-start-2 lg:row-start-1">
+          <div className="flex items-center shrink-0 xl:col-start-2 xl:row-start-1">
             <button
               onClick={() => onNavigate('home')}
               className="flex items-center gap-3 text-left focus:outline-none group"
@@ -65,13 +67,13 @@ export default function Header({ currentRoute, onNavigate, onOpenQuote }) {
               <img
                 src="/new-logo.webp"
                 alt="SWAP Windows Corp."
-                className="w-[min(40vw,150px)] sm:w-[200px] md:w-[350px] transition-transform group-hover:scale-[1.02]"
+                className="w-[min(44vw,170px)] sm:w-[220px] xl:w-[350px] transition-transform group-hover:scale-[1.02]"
               />
             </button>
           </div>
 
           {/* Primary Navigation (Desktop) */}
-          <nav className="hidden lg:flex lg:col-start-1 lg:row-start-1 items-center justify-self-start gap-6 text-[20px] font-medium">
+          <nav className="hidden xl:flex xl:col-start-1 xl:row-start-1 items-center justify-self-start gap-6 text-[20px] font-medium">
             {navItems.slice(0, 3).map((item) => {
               const isActive = currentRoute === item.id;
               return (
@@ -94,39 +96,32 @@ export default function Header({ currentRoute, onNavigate, onOpenQuote }) {
             })}
           </nav>
 
-          {/* Secondary Navigation and Primary Action (Desktop) */}
-          <div className="hidden lg:flex lg:col-start-3 lg:row-start-1 items-center justify-self-end gap-5 shrink-0">
-            <button
-              onClick={() => onNavigate('contact')}
-              aria-current={currentRoute === 'contact' ? 'page' : undefined}
-              className={`relative py-2.5 text-[20px] font-medium transition-colors whitespace-nowrap ${
-                currentRoute === 'contact'
-                  ? 'font-bold text-[#0A2540]'
-                  : 'text-[#0A2540] hover:text-[#001831]'
-              }`}
-            >
-              Contact
-              {currentRoute === 'contact' && (
-                <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#C59A45]" />
-              )}
-            </button>
-            <button
-              onClick={onOpenQuote}
-              className="flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-[#D4A143]/60 bg-swap-gold-btn px-5 py-3 text-xs font-bold uppercase tracking-[0.12em] text-white shadow-[0_8px_20px_rgba(197,154,69,0.25)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_24px_rgba(197,154,69,0.32)]"
-            >
-              <span>Get a Quote</span>
-              <ArrowUpRight className="w-3.5 h-3.5 text-white" />
-            </button>
+          {/* Secondary Navigation (Desktop) */}
+          <div className="hidden xl:flex xl:col-start-3 xl:row-start-1 items-center justify-self-end gap-6 shrink-0">
+            {navItems.slice(3).map((item) => {
+              const isActive = currentRoute === item.id;
+              return (
+                <button
+                  key={item.id}
+                  onClick={() => onNavigate(item.id)}
+                  aria-current={isActive ? 'page' : undefined}
+                  className={`relative whitespace-nowrap py-2.5 text-[20px] font-medium transition-colors ${
+                    isActive
+                      ? 'font-bold text-[#0A2540]'
+                      : 'text-[#0A2540] hover:text-[#001831]'
+                  }`}
+                >
+                  {item.label}
+                  {isActive && (
+                    <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#C59A45]" />
+                  )}
+                </button>
+              );
+            })}
           </div>
 
           {/* Mobile Hamburger Button */}
-          <div className="flex lg:hidden col-start-2 row-start-1 items-center justify-self-end gap-3">
-            <button
-              onClick={onOpenQuote}
-              className="px-3.5 py-2 text-xs font-semibold text-white bg-swap-gold-btn rounded-lg whitespace-nowrap"
-            >
-              Get Quote
-            </button>
+          <div className="flex xl:hidden col-start-2 row-start-1 items-center justify-self-end gap-3">
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -145,7 +140,7 @@ export default function Header({ currentRoute, onNavigate, onOpenQuote }) {
       {mobileMenuOpen && (
         <div
           id="mobile-navigation-menu"
-          className="lg:hidden absolute inset-x-0 top-full z-50 flex max-h-[calc(100dvh-7rem)] flex-col justify-between overflow-y-auto border-t border-slate-200 bg-white px-6 py-8 animate-in slide-in-from-top-4 duration-200"
+          className="xl:hidden absolute inset-x-0 top-full z-50 flex max-h-[calc(100dvh-7rem)] flex-col justify-between overflow-y-auto border-t border-slate-200 bg-white px-6 py-8 animate-in slide-in-from-top-4 duration-200"
         >
           <div className="space-y-6">
             <nav className="flex flex-col space-y-4">
@@ -173,7 +168,7 @@ export default function Header({ currentRoute, onNavigate, onOpenQuote }) {
 
           </div>
 
-          <div className="pt-8 border-t border-slate-200 mt-8 space-y-4">
+          <div className="pt-8 border-t border-slate-200 mt-8">
             <div className="space-y-3">
               <a
                 href={`tel:${COMPANY_INFO.phoneClean}`}
@@ -190,15 +185,6 @@ export default function Header({ currentRoute, onNavigate, onOpenQuote }) {
                 {COMPANY_INFO.email}
               </a>
             </div>
-            <button
-              onClick={() => {
-                setMobileMenuOpen(false);
-                onOpenQuote();
-              }}
-              className="w-full py-3.5 text-center text-sm font-semibold uppercase tracking-wider text-white bg-swap-gold-btn rounded-lg shadow border border-[#D4A143]/50"
-            >
-              Request Project Takeoff
-            </button>
           </div>
         </div>
       )}

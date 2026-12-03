@@ -9,6 +9,8 @@ export default function Footer({ currentRoute, onNavigate, onOpenQuote }) {
     { id: 'home', label: 'Home' },
     { id: 'about', label: 'Swap Partnership' },
     { id: 'projects', label: 'Projects' },
+    { id: 'swap-supply', label: 'SWAP Supply' },
+    { id: 'swap-services', label: 'SWAP Services' },
     { id: 'contact', label: 'Contact' },
   ];
 
