@@ -119,6 +119,10 @@
   animation: product-marquee 42s linear infinite;
 }
 
+.supply-marquee-track {
+  animation-duration: 65s;
+}
+
 .product-marquee-track:hover {
   animation-play-state: paused;
 }
