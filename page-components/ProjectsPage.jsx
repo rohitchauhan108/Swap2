@@ -203,6 +203,16 @@ const imageGroups = [
       "1.jpeg": "4350 Van Cortlandt Bronx NY",
     },
   },
+  {
+    // Shown only under "ALL PROJECTS"
+    folder: "general",
+    label: "Featured projects",
+    tabs: ["all"],
+    files: ["1.png"],
+    names: {
+      "1.png": "Central Park Picture Manhattan NY",
+    },
+  },
 ];
 
 const tabs = [
@@ -280,7 +290,10 @@ export default function ProjectsPage({ imageFiles = {}, initialCategory }) {
           "3006 Williams Bridge BRONX NY",
           "West 139 Street NYC",
         ]);
-        return gallery.filter((project) => !pvcProjectNames.has(project.name));
+        return gallery.filter(
+          (project) =>
+            !pvcProjectNames.has(project.name) && !project.tabs.includes("all"),
+        );
       }
 
       if (["steel", "wood"].includes(activeTab)) {
